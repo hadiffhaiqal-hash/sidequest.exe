@@ -1,0 +1,16 @@
+/* Random encounters: overlays, not layout changes. */
+#sq-buddy-toggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#sq-buddy-toggle:hover{color:#141414}
+.sq-buddy{position:fixed;z-index:1050;pointer-events:none;font-size:25px;transition:left .15s ease-out,top .15s ease-out;filter:drop-shadow(0 2px 4px #000)}
+.sq-event-notice{position:fixed;top:16px;right:16px;z-index:1200;max-width:min(340px,calc(100vw - 32px));padding:12px;background:#171717;color:var(--accent);border:1px solid var(--accent);font-size:12px;pointer-events:none}
+.sq-npc{position:fixed;bottom:70px;left:0;z-index:1150;display:flex;align-items:center;gap:10px;width:min(255px,calc(100vw - 24px));padding:10px;background:#171717;color:#f7f3e8;border:1px solid var(--accent);box-shadow:3px 3px 0 var(--accent);text-align:left;animation:sq-wander 12s linear forwards}
+.sq-npc:hover,.sq-npc:focus-visible{animation-play-state:paused;background:#242424;color:#f7f3e8;transform:none}
+.sq-npc-face{font-size:29px;flex:none}.sq-npc-bubble{font-size:12px;line-height:1.4}
+.sq-npc-static{animation:none;left:12px}
+@keyframes sq-wander{from{left:12px}to{left:max(12px,calc(100vw - 267px))}}
+.sq-event-glitch{animation:sq-glitch .17s linear 5}
+@keyframes sq-glitch{25%{text-shadow:3px 0 #ff65bd,-3px 0 #00c9d7;transform:translateX(2px)}75%{text-shadow:-3px 0 #ff65bd,3px 0 #00c9d7;transform:translateX(-2px)}}
+.sq-gravity .feature-grid>section,.sq-gravity .extras-grid>section{animation:sq-fall 1.8s ease-in-out both;pointer-events:none}
+.sq-gravity .feature-grid>section:nth-child(2){animation-delay:.08s}.sq-gravity .feature-grid>section:nth-child(3){animation-delay:.12s}
+@keyframes sq-fall{0%,100%{transform:none}45%,65%{transform:translateY(28px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.sq-buddy{display:none}.sq-npc{animation:none;left:12px}.sq-event-glitch,.sq-gravity .feature-grid>section,.sq-gravity .extras-grid>section{animation:none;pointer-events:auto}}

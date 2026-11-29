@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   sidequest.exe
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="interactions.css" rel="stylesheet"/>
+  <link href="encounters.css" rel="stylesheet"/>
+  <link href="playground.css" rel="stylesheet"/>
+  <link href="physics.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div id="boot-screen">
+   <div id="boot-text">
+   </div>
+  </div>
+  <main class="container">
+   <header>
+    <span>
+     ● ONLINE (unfortunately)
+    </span>
+    <span>
+     v0.1.1
+    </span>
+   </header>
+   <section class="hero sq-hero">
+    <div aria-hidden="true" class="sq-watch">
+     <div class="sq-eye">
+      <i>
+      </i>
+     </div>
+     <div class="sq-eye">
+      <i>
+      </i>
+     </div>
+     <small>
+      bro is watching.
+     </small>
+    </div>
+    <span class="tag">
+     MAIN QUEST ABANDONED SUCCESSFULLY
+    </span>
+    <h1>
+     sidequest
+     <span>
+      .exe
+     </span>
+    </h1>
+    <p>
+     doing everything except what i'm supposed to do.
+    </p>
+   </section>
+   <section class="stats">
+    <div class="stat">
+     <small>
+      CURRENT STATUS
+     </small>
+     <p id="status">
+      💀 cooked
+     </p>
+    </div>
+    <div class="stat">
+     <small>
+      PRODUCTIVITY
+     </small>
+     <p class="error">
+      404 not found
+     </p>
+    </div>
+    <div class="stat">
+     <small>
+      BRAIN CELLS
+     </small>
+     <p id="braincells">
+      2 remaining
+     </p>
+    </div>
+   </section>
+   <section class="actions">
+    <button aria-pressed="false" id="sq-buddy-toggle" type="button">
+     companion: off
+    </button>
+    <button aria-pressed="true" id="sq-toggle" type="button">
+     chaos: on
+    </button>
+    <button onclick="randomiseVibe()">
+     randomise vibe
+    </button>
+    <button id="sq-forbidden" onclick="doNotClick()">
+     do not click
+    </button>
+    <button onclick="cursedMode()">
+     cursed mode
+    </button>
+   </section>
+   <p aria-live="polite" id="message">
+   </p>
+   <div class="feature-grid">
+    <!-- AURA MANAGEMENT SYSTEM -->
+    <section class="aura-section">
+     <div class="aura-header">
+      <h2>
+       aura economy.
+      </h2>
+      <span>
+       ● ONLINE
+      </span>
+     </div>
+     <p class="aura-subtitle">
+      financially broke but spiritually rich.
+     </p>
+     <div class="aura-display">
+      <small>
+       TOTAL AURA
+      </small>
+      <h2 id="aura-points">
+       0
+      </h2>
+      <p id="aura-rank">
+       default NPC
+      </p>
+     </div>
+     <div class="aura-actions">
+      <button onclick="changeAura(250, 'hit the gym')">
+       hit the gym
+       <span class="positive">
+        +250 aura
+       </span>
+      </button>
+      <button onclick="changeAura(500, 'locked in')">
+       locked in
+       <span class="positive">
+        +500 aura
+       </span>
+      </button>
+      <button onclick="changeAura(-150, 'doomscrolling')">
+       doomscrolling
+       <span class="negative">
+        -150 aura
+       </span>
+      </button>
+      <button onclick="changeAura(-300, 'cringe moment')">
+       cringe moment
+       <span class="negative">
+        -300 aura
+       </span>
+      </button>
+      <button onclick="changeAura(1000, 'successful rizz')">
+       successful rizz
+       <span class="positive">
+        +1000 aura
+       </span>
+      </button>
+      <button onclick="changeAura(-500, 'skill issue')">
+       skill issue
+       <span class="negative">
+        -500 aura
+       </span>
+      </button>
+     </div>
+     <p aria-live="polite" id="aura-message">
+      your aura journey begins.
+     </p>
+     <div class="classified-preview">
+      <strong id="classified-status">
+       🔒 classified access denied
+      </strong>
+      <p>
+       requires 5,000 aura points.
+      </p>
+      <div class="aura-progress">
+       <div id="aura-progress-bar">
+       </div>
+      </div>
+     </div>
+     <p class="aura-disclaimer">
+      unregulated currency. no monetary value.
+        questionable purpose.
+     </p>
+    </section>
+    <section class="soundboard-section">
+     <div class="soundboard-header">
+      <h2>
+       noise department.
+      </h2>
+      <span>
+       🔊
+      </span>
+     </div>
+     <p class="soundboard-subtitle">
+      auditory brainrot on demand.
+     </p>
+     <div class="soundboard-grid" id="mystery-sounds">
+     </div>
+     <div class="soundboard-controls">
+      <button onclick="randomSound()">
+       🎲 random
+      </button>
+      <button onclick="stopSounds()">
+       ⏹ stop all
+      </button>
+      <label>
+       volume
+       <input id="sound-volume" max="100" min="0" oninput="updateVolume()" type="range" value="50"/>
+      </label>
+     </div>
+     <p aria-live="polite" id="sound-message">
+      no brain cells harmed yet.
+     </p>
+    </section>
+    <section class="achievements">
+     <div class="achievement-header">
+      <h2>
+       achievements.
+      </h2>
+      <span id="achievement-count">
+       0 / 18
+      </span>
+     </div>
+     <p class="achievement-subtitle">
+      collecting achievements instead of life experience.
+     </p>
+     <div id="achievement-list">
+     </div>
+    </section>
+   </div>
+   <div class="extras-grid">
+    <section class="daily-quest">
+     <div class="quest-header">
+      <h2>
+       daily side quest.
+      </h2>
+      <span id="quest-state">
+       ● ACTIVE
+      </span>
+     </div>
+     <p class="quest-subtitle">
+      main quest still pending.
+     </p>
+     <div class="quest-card">
+      <small id="quest-date">
+      </small>
+      <h3 id="quest-title">
+      </h3>
+      <p id="quest-description">
+      </p>
+      <strong id="quest-reward">
+      </strong>
+     </div>
+     <div class="quest-actions">
+      <button id="quest-reroll" onclick="rerollQuest()">
+       🎲 reroll
+      </button>
+      <button id="quest-claim" onclick="claimQuest()">
+       claim reward
+      </button>
+     </div>
+     <p aria-live="polite" id="quest-message">
+     </p>
+     <div class="quest-stats">
+      <span id="quest-streak">
+      </span>
+      <span id="quest-total">
+      </span>
+     </div>
+    </section>
+    <section class="sq-playground">
+     <div class="play-head">
+      <h2>
+       interaction playground.
+      </h2>
+      <small>
+       UNSTABLE BUILD
+      </small>
+     </div>
+     <p class="play-sub">
+      the UI has personal beef with you.
+     </p>
+     <div class="play-grid">
+      <div>
+       <strong>
+        commitment issues.
+       </strong>
+       <div id="sq-run-zone">
+        <button id="sq-run" type="button">
+         catch me
+        </button>
+       </div>
+       <small aria-live="polite" id="sq-run-msg">
+        go on. try.
+       </small>
+      </div>
+      <div>
+       <strong>
+        magnetic personality.
+       </strong>
+       <div id="sq-magnet-zone">
+        <button id="sq-magnet" type="button">
+         come closer
+        </button>
+       </div>
+       <small>
+        move your mouse nearby.
+       </small>
+      </div>
+     </div>
+     <div class="play-controls">
+      <button id="sq-cursor" type="button">
+       cursor: normal
+      </button>
+      <button id="sq-burst" type="button">
+       emoji explosion
+      </button>
+      <button id="sq-menu-open" type="button">
+       cursed menu
+      </button>
+     </div>
+     <p class="play-sub">
+      right-click the playground for questionable options. Esc restores peace.
+     </p>
+    </section>
+   </div>
+   <section class="sq-physics">
+    <div class="phys-head">
+     <h2>
+      reality.exe
+     </h2>
+     <small>
+      PHYSICS NOT GUARANTEED
+     </small>
+    </div>
+    <div class="phys-controls">
+     <button id="phys-boss">
+      challenge boss
+     </button>
+     <button id="phys-pet">
+      pet: on
+     </button>
+     <button id="phys-gravity">
+      gravity: off
+     </button>
+     <button id="phys-betray">
+      cursor betrayal
+     </button>
+     <button id="phys-reset">
+      reset
+     </button>
+    </div>
+    <div class="phys-grid">
+     <div>
+      <strong>
+       cursor boss fight.
+      </strong>
+      <div aria-label="Boss arena, use arrow keys or pointer to dodge" id="phys-arena" tabindex="0">
+       <span id="phys-player">
+        ✦
+       </span>
+       <span id="phys-enemy">
+        👹
+       </span>
+       <span id="phys-fake">
+        ➤
+       </span>
+      </div>
+      <small aria-live="polite" id="phys-boss-msg">
+       survive 15 seconds. move your cursor or use arrow keys.
+      </small>
+     </div>
+     <div>
+      <strong>
+       gravity testing facility.
+      </strong>
+      <div id="phys-box">
+       <button aria-label="Draggable rock" class="phys-object">
+        🗿
+       </button>
+       <button aria-label="Draggable skull" class="phys-object">
+        💀
+       </button>
+       <button aria-label="Draggable alien" class="phys-object">
+        👽
+       </button>
+      </div>
+      <small>
+       grab, drag and release. switch gravity on to make them fall.
+      </small>
+     </div>
+    </div>
+    <p aria-live="polite" id="phys-message">
+     nothing could possibly go wrong.
+    </p>
+   </section>
+   <div id="achievement-toast" role="status">
+   </div>
+   <footer>
+    <span>
+     made with questionable decisions
+    </span>
+    <span>
+     © 2026 sidequest.exe
+    </span>
+    <!-- NOISE DEPARTMENT -->
+   </footer>
+  </main>
+  <script src="script.js">
+  </script>
+  <script src="aura.js">
+  </script>
+  <script src="soundboard.js">
+  </script>
+  <script src="quests.js">
+  </script>
+  <script src="interactions.js">
+  </script>
+  <script src="encounters.js">
+  </script>
+  <script src="playground.js">
+  </script>
+  <script src="physics.js">
+  </script>
+ </body>
+</html>

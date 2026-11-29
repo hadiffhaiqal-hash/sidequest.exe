@@ -1,0 +1,27 @@
+/* Interaction playground: replaces the museum entry. */
+.sq-playground {grid-column:span 2; min-width:0; padding:16px; background:var(--panel); border:1px solid var(--border); border-top:2px solid var(--accent);}
+.play-head {display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.play-head h2 {font-size:18px;margin:0;letter-spacing:-.8px;}
+.play-head small,.play-sub,.play-grid small {font-size:11px;color:var(--muted);}
+.play-sub {margin:7px 0 12px;}
+.play-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.play-grid>div {border:1px solid var(--border);padding:10px;min-width:0;}
+.play-grid strong {font-size:12px;}
+#sq-run-zone,#sq-magnet-zone {position:relative;height:110px;margin:8px 0;background:var(--background);overflow:hidden;}
+#sq-run,#sq-magnet {position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;max-width:100%;box-shadow:none;}
+#sq-run {transition:none;}
+#sq-magnet {transition:translate .12s ease-out;}
+.play-controls {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.play-controls button {font-size:11px;}
+body.sq-cursor-cross .container,body.sq-cursor-cross .container button {cursor:crosshair;}
+body.sq-cursor-help .container,body.sq-cursor-help .container button {cursor:help;}
+body.sq-cursor-grab .container,body.sq-cursor-grab .container button {cursor:grab;}
+.sq-play-menu {position:fixed;z-index:1500;background:var(--panel);border:1px solid var(--accent);padding:8px;width:190px;max-width:calc(100vw - 16px);box-shadow:4px 4px 0 #000;}
+.sq-play-menu[hidden] {display:none;}
+.sq-play-menu button {display:block;width:100%;text-align:left;margin:4px 0;box-shadow:none;font-size:11px;}
+.sq-play-particle {position:fixed;pointer-events:none;z-index:1400;font-size:20px;animation:sq-play-burst .7s ease-out forwards;}
+@keyframes sq-play-burst {to {transform:translate(var(--x),var(--y)) rotate(110deg);opacity:0;}}
+.sq-scramble {color:var(--accent);}
+@media(max-width:1050px){.sq-playground{grid-column:span 1;}}
+@media(max-width:650px){.play-grid{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){#sq-magnet{transition:none;}.sq-play-particle{display:none;}}
